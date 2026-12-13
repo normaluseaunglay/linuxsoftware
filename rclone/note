@@ -1,0 +1,68 @@
+
+
+၂၀၂၆ ခုနှစ်မှာ Google Drive နဲ့ rclone ကို တွဲသုံးဖို့အတွက် ကိုယ်ပိုင် Google Cloud OAuth Client ID ဖန်တီးထားဖို့ လိုအပ်ပါတယ် 
+(rclone ရဲ့ shared Google Drive client ID ကို ၂၀၂၆ အတွင်း ရပ်ဆိုင်းသွားမှာ ဖြစ်လို့ပါ)။ 
+ပြီးရင် ပုံမှန် rclone command တွေနဲ့ ဖိုင်ကြည့်တာ၊ ကူးတာ၊ sync လုပ်တာ ဒါမှမဟုတ် mount လုပ်တာတွေကို လုပ်ဆောင်နိုင်ပါတယ်။
+
+
+၁။ ကိုယ်ပိုင် Google Drive OAuth Client ID ဖန်တီးခြင်း (၂၀၂၆ အတွက် အကြံပြုနည်း)
+Shared client ID ရပ်ဆိုင်းမယ့် အခြေအနေကြောင့် auth error တွေနဲ့ rate-limit ပြဿနာတွေကို ရှောင်ရှားနိုင်ဖို့ ကိုယ်ပိုင် client ID သုံးတာ အကောင်းဆုံးပါ။
+
+Google Drive API ဖွင့်ပါ: Google Cloud Console ကိုဖွင့်ပြီး project တစ်ခု ရွေးပါ (သို့မဟုတ် အသစ်ဆောက်ပါ)။ APIs & Services > Library ထဲသွားပြီး Google Drive API ကို ရှာပြီး Enable လုပ်ပါ။
+
+OAuth consent screen ချိန်ညှိပါ: APIs & Services > OAuth consent screen ကိုသွားပြီး app အချက်အလက်တွေ ဖြည့်ပါ။ Testing အဆင့်မှာဆိုရင် Test Users အောက်မှာ ကိုယ့် Google account email ကို ထည့်ပေးပါ။
+
+Desktop app Client ID ထုတ်ပါ: APIs & Services > Credentials ထဲသွားပြီး Create Credentials > OAuth client ID ကို နှိပ်ပါ။ Desktop app ကို ရွေးပြီး နာမည်ပေး (ဥပမာ rclone-drive) ပြီး ဖန်တီးပါ။ ရလာတဲ့ Client ID နဲ့ Client Secret ကို မှတ်ထားပါ။
+
+၂။ Google Drive Remote ချိန်ညှိခြင်း
+Terminal မှာ rclone config ရိုက်ပြီး remote (ဥပမာ gdrive) တစ်ခု ဖန်တီးပါ—
+
+Remote အသစ်အတွက် n ရွေးပြီး နာမည် (ဥပမာ gdrive) ထည့်ပါ။
+
+Storage type မှာ drive (Google Drive) ကို ရွေးပါ။
+
+မေးလာတဲ့အခါ ကိုယ်ထုတ်ထားတဲ့ client_id နဲ့ client_secret ကို ထည့်ပါ။
+
+Scope ရွေးတဲ့နေရာမှာ ဖိုင်အပြည့်အစုံ ကိုင်တွယ်ဖို့အတွက် drive (သို့မဟုတ် ဖတ်ရုံသက်သက်ဆို drive.readonly) ကို ရွေးပါ။
+
+root_folder_id နဲ့ service_account_file ကို သီးသန့်မလိုရင် ဒီအတိုင်း ကျော်သွားပါ။
+
+Advanced config ကို n ဖြေပါ။
+
+Use auto config? မှာ browser ပါတဲ့ စက်ဆိုရင် y ဖြေပါ။ Headless server သို့မဟုတ် SSH ဖြစ်နေရင် n ဖြေပြီး browser ရှိတဲ့ စက်မှာ rclone authorize "drive" နဲ့ token ထုတ်ယူကာ ပြန်ထည့်ပေးပါ။
+
+Shared Drive (Team Drive) အတွက်ဆိုရင် y (မဟုတ်ရင် n) ဖြေပါ။
+
+စမ်းသပ်ကြည့်ဖို့ top-level folder တွေကို ကြည့်ပါ—
+--------------------------------------------------------------
+
+error
+
+ဒီ Error 403: access_denied (rclone has not completed the Google verification process. 
+The app is currently being tested, and can only be accessed by developer-approved testers.) 
+ဆိုတဲ့ error က ကိုယ်ပိုင် Google Cloud OAuth app (Testing mode မှာ ရှိနေတဲ့ app) ထဲမှာ ကိုယ့် Google account email ကို Test users အဖြစ် မထည့်ထားသေးလို့ ဖြစ်တာပါ။
+Testing mode မှာ ရှိနေတဲ့ OAuth app ကို Test Users စာရင်းထဲမှာ ပါတဲ့ account တွေပဲ ခွင့်ပြုချက် (login) ဝင်လို့ ရပါတယ်။
+1.OAuth consent screen ကို ဖွင့်ပါ:Google Cloud Console.Google Cloud Console ကို ဖွင့်ပြီး ကိုယ့် rclone project ကို ရွေးပါ။ 
+ဘယ်ဘက် menu (သို့မဟုတ် search bar) ကနေ APIs & Services > OAuth consent screen (သို့မဟုတ် Google Auth Platform > Audience) ကို သွားပါ။
+Verification: Screen ပေါ်မှာ Testing status နဲ့ app အမည်ကို မြင်ရပါမယ်။
+
+2.ကိုယ့် Gmail ကို Test User အဖြစ် ထည့်ပါ:Test Users.Test users section 
+(သို့မဟုတ် Audience tab အောက်က Test users) မှာ + Add users ကို နှိပ်ပြီး ကိုယ် login ဝင်မယ့် Google account email ကို ရိုက်ထည့်ပြီး Save နှိပ်ပါ။
+Verification: Test users စာရင်းထဲမှာ ကိုယ့် email address ပေါ်လာပြီး Save ဖြစ်သွားရပါမယ်။
+3.Auth ကို ပြန်စမ်းကြည့်ပါ:rclone Auth.အချိန် ၁ မိနစ်လောက် ခဏစောင့်ပြီး rclone config (သို့မဟုတ် rclone authorize "drive") ကို ပြန်လုပ်ပြီး 
+ခုန ထည့်ထားတဲ့ Google account နဲ့ ပြန်ဝင်ကြည့်ပါ။Verification: Google login screen မှာ access_denied မတက်တော့ဘဲ Continue / Allow ခလုတ်တွေ ပေါ်လာပြီး auth အောင်မြင်သွားရပါမယ်။
+အခြား စစ်ဆေးစရာ တစ်ချက်Project မှားရွေးမိခြင်း: Client ID / Client Secret ထုတ်ခဲ့တဲ့ Google Cloud project နဲ့ Test Users ထည့်နေတဲ့ project က တစ်ခုတည်း ဖြစ်မဖြစ် စစ်ဆေးပါ။
+
+
+--------------------------------------------------------------
+command
+
+rclone lsd gdrive: (to check drive folder)
+rclone mount googledrive: /root/mountrclone --vfs-cache-mode full --daemon
+du -sh * (chapter folder တစ်ခုချင်းစီရဲ့ စုစုပေါင်း size ကို ကြည့်ချင်ရင်—)
+du -sh . (Folder အားလုံးရဲ့ စုစုပေါင်း size ကို တစ်ကြောင်းတည်း ကြည့်ချင်ရင်:)
+du -sh * | sort -h (Size အကြီးဆုံးကနေ အသေးဆုံး အစီအစဉ်လိုက် ကြည့်ချင်ရင်:)
+
+
+
+
