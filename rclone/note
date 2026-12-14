@@ -77,7 +77,7 @@ full mode လောက် disk နေရာ အရမ်းမစားဘဲ cp
 --poll-interval 0: Google Drive ဘက်မှာ ပြောင်းလဲမှု ရှိမရှိ နောက်ခံကနေ အဆက်မပြတ် လိုက်စစ်နေတဲ့ polling loop ကို ပိတ်ထားလိုက်တာပါ (0 က ပိတ်တာပါ)။ --poll-interval 1m
 API request တွေ လျှော့ချဖို့ အသုံးများပါတယ်။
 --daemon: Terminal ကို ပိတ်လိုက်ရင်တောင် (သို့မဟုတ် command ပြီးသွားရင်တောင်) rclone mount ကို background process အနေနဲ့ ဆက်ပြေးနေစေဖို့ ဖွင့်ထားတာပါ။)
-
+fusermount -uz /root/mountrclone (umount rclone)
 
 
 
